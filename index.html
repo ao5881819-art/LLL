@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="تاكسي سريع">
+    <meta name="application-name" content="تاكسي سريع">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="msapplication-TileColor" content="#3b82f6">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <title>تاكسي سريع - أسرع طريقة لحجز تاكسي</title>
+    <meta name="description" content="أسرع وأسهل طريقة لحجز التاكسي في مصر. سائقون موثوقون، أسعار تنافسية، وتتبع مباشر للرحلة.">
+    <meta name="keywords" content="تاكسي, حجز تاكسي, مصر, سائق, رحلة, دفع إلكتروني">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Mobile-first responsive design */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .payment-method-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .payment-method-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #3b82f6;
+        }
+        
+        .payment-method-card.selected {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
+        }
+        
+        .driver-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .driver-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .driver-card.selected {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Mobile specific styles */
+        @media (max-width: 640px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .text-4xl {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            
+            .text-3xl {
+                font-size: 1.5rem;
+                line-height: 1.2;
+            }
+            
+            .text-2xl {
+                font-size: 1.25rem;
+                line-height: 1.2;
+            }
+            
+            .text-xl {
+                font-size: 1.125rem;
+                line-height: 1.2;
+            }
+            
+            .py-20 {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+            
+            .py-12 {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+            
+            .gap-8 {
+                gap: 1.5rem;
+            }
+            
+            .gap-6 {
+                gap: 1rem;
+            }
+            
+            .gap-4 {
+                gap: 0.75rem;
+            }
+            
+            .gap-3 {
+                gap: 0.5rem;
+            }
+            
+            .gap-2 {
+                gap: 0.25rem;
+            }
+            
+            .p-8 {
+                padding: 1.5rem;
+            }
+            
+            .p-6 {
+                padding: 1rem;
+            }
+            
+            .p-4 {
+                padding: 0.75rem;
+            }
+            
+            .px-6 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .px-4 {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            
+            .py-3 {
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+            
+            .w-28 {
+                width: 5rem;
+            }
+            
+            .w-14 {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+            
+            .text-lg {
+                font-size: 1rem;
+            }
+            
+            .text-sm {
+                font-size: 0.875rem;
+            }
+            
+            .text-xs {
+                font-size: 0.75rem;
+            }
+            
+            /* Mobile navigation */
+            .nav-desktop {
+                display: none;
+            }
+            
+            .nav-mobile {
+                display: flex;
+            }
+            
+            /* Mobile header adjustments */
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .header-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .header-actions > div {
+                flex: 1;
+                min-width: 140px;
+                justify-content: center;
+            }
+            
+            .header-actions button {
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            /* Mobile payment modal */
+            .payment-modal-content {
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            /* Mobile form adjustments */
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            /* Mobile driver cards */
+            .driver-card {
+                padding: 1rem;
+            }
+            
+            .driver-card .flex {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .driver-card .text-left {
+                text-align: center;
+            }
+            
+            /* Mobile payment methods */
+            .payment-methods-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            
+            /* Mobile buttons */
+            .btn-full {
+                width: 100%;
+            }
+            
+            /* Mobile spacing */
+            .section-mobile {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+        }
+        
+        /* Tablet styles */
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .nav-desktop {
+                display: none;
+            }
+            
+            .nav-mobile {
+                display: flex;
+            }
+            
+            .payment-methods-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Desktop styles */
+        @media (min-width: 1025px) {
+            .nav-desktop {
+                display: flex;
+            }
+            
+            .nav-mobile {
+                display: none;
+            }
+            
+            .payment-methods-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Touch-friendly buttons */
+        @media (hover: none) and (pointer: coarse) {
+            button, .payment-method-card, .driver-card {
+                min-height: 44px;
+                min-width: 44px;
+            }
+            
+            .payment-method-card, .driver-card {
+                padding: 1rem;
+            }
+        }
+        
+        /* Prevent zoom on input focus on iOS */
+        @supports (-webkit-touch-callout: none) {
+            input[type="text"],
+            input[type="tel"],
+            input[type="number"],
+            input[type="date"],
+            input[type="time"],
+            textarea {
+                font-size: 16px;
+            }
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading animation */
+        .loading {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Custom scrollbar for mobile */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .driver-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .driver-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #fbbf24;
+        }
+        .driver-card.selected {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+        .payment-method-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .payment-method-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #3b82f6;
+        }
+        .payment-method-card.selected {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 50%, #581c87 100%);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border-color: #3b82f6;
+        }
+        .loading-spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .toast-notification {
+            animation: slideInRight 0.3s ease-out;
+        }
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        .custom-marker {
+            background: none !important;
+            border: none !important;
+        }
+        .leaflet-control-zoom {
+            border: 2px solid #3b82f6 !important;
+            border-radius: 8px !important;
+        }
+        .leaflet-control-zoom a {
+            background: #3b82f6 !important;
+            color: white !important;
+            font-weight: bold !important;
+        }
+        .leaflet-control-zoom a:hover {
+            background: #2563eb !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="header-content flex items-center justify-between py-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-taxi text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">تاكسي سريع</h1>
+                </div>
+                
+                <nav class="nav-desktop hidden lg:flex items-center gap-6">
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                        <span>الرئيسية</span>
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                        <span>المميزات</span>
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#tracking" class="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                        <span>تتبع الرحلة</span>
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                        <span>اتصل بنا</span>
+                        <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                </nav>
+                
+                <div class="header-actions flex items-center gap-4">
+                    <div class="flex items-center gap-2 bg-blue-600 text-white px-3 py-2 rounded-full shadow-lg">
+                        <i class="fas fa-calendar-alt text-sm"></i>
+                        <span id="currentDate" class="font-medium text-sm">3 فبراير 2026</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-green-600 text-white px-3 py-2 rounded-full shadow-lg">
+                        <i class="fas fa-clock text-sm"></i>
+                        <span id="currentTime" class="font-medium text-sm">10:57:00 م</span>
+                    </div>
+                    <button class="relative p-2 text-gray-600 hover:text-blue-600 transition-all hover:bg-blue-50 rounded-lg">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full pulse-animation"></span>
+                    </button>
+                    <button class="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-4 py-2 rounded-xl transition-all font-medium shadow-lg hover:shadow-xl btn-full">
+                        <i class="fas fa-user"></i>
+                        <span class="hidden md:inline">حسابي</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Booking -->
+    <section class="hero-gradient text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="absolute inset-0">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-white opacity-5 rounded-full floating"></div>
+            <div class="absolute bottom-20 right-20 w-48 h-48 bg-white opacity-5 rounded-full floating" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-white opacity-5 rounded-full floating" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="flex flex-col justify-center">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full w-fit mb-6">
+                        <span class="w-2 h-2 bg-green-400 rounded-full pulse-animation"></span>
+                        <span class="text-sm font-medium">متاح الآن في جميع أنحاء مصر</span>
+                    </div>
+                    <h2 class="text-5xl font-bold mb-6 leading-tight">وصلتك بسرعة وأمان</h2>
+                    <p class="text-xl mb-8 text-white/90 leading-relaxed">احجز تاكسي بضغطة زر وتتبع رحلتك مباشرة مع أفضل السائقين الموثوقين</p>
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2">24/7</div>
+                            <div class="text-white/80 text-sm">متاح طوال الوقت</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2">5 دقائق</div>
+                            <div class="text-white/80 text-sm">متوسط وقت الوصول</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2">1000+</div>
+                            <div class="text-white/80 text-sm">سائق موثوق</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="btn-primary px-8 py-4 rounded-xl text-white font-bold shadow-xl">
+                            <i class="fas fa-play ml-2"></i>
+                            ابدأ الآن
+                        </button>
+                        <button class="bg-white/20 backdrop-blur-sm hover:bg-white/30 px-8 py-4 rounded-xl text-white font-bold transition-all">
+                            <i class="fas fa-mobile-alt ml-2"></i>
+                            حمل التطبيق
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Booking Form -->
+                <div class="bg-white/95 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-taxi text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">احجز رحلتك الآن</h3>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="relative group">
+                            <i class="fas fa-map-marker-alt absolute right-4 top-4 text-blue-500 text-lg"></i>
+                            <input type="text" id="pickupInput" placeholder="أدخل موقع الانطلاق" 
+                                   class="w-full pr-12 pl-4 py-4 rounded-xl bg-gray-50 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all border border-gray-200">
+                        </div>
+                        
+                        <div class="relative group">
+                            <i class="fas fa-flag-checkered absolute right-4 top-4 text-green-500 text-lg"></i>
+                            <input type="text" id="destinationInput" placeholder="أدخل وجهتك" 
+                                   class="w-full pr-12 pl-4 py-4 rounded-xl bg-gray-50 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all border border-gray-200">
+                        </div>
+                        
+                        <button id="swapLocations" class="absolute left-6 top-1/2 transform -translate-y-1/2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white p-3 rounded-full transition-all shadow-lg hover:shadow-xl">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        
+                        <div class="form-grid grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="relative group">
+                                <label class="block text-gray-700 mb-2 font-medium">التاريخ</label>
+                                <div class="relative">
+                                    <i class="fas fa-calendar absolute right-3 top-3 text-gray-400"></i>
+                                    <input type="date" id="dateInput" value="2026-02-03"
+                                           class="w-full pr-10 pl-3 py-3 rounded-xl bg-gray-50 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all border border-gray-200">
+                                </div>
+                            </div>
+                            <div class="relative group">
+                                <label class="block text-gray-700 mb-2 font-medium">الوقت</label>
+                                <div class="relative">
+                                    <i class="fas fa-clock absolute right-3 top-3 text-gray-400"></i>
+                                    <input type="time" id="timeInput" value="22:57"
+                                           class="w-full pr-10 pl-3 py-3 rounded-xl bg-gray-50 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all border border-gray-200">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative group">
+                            <label class="block text-gray-700 mb-2 font-medium">رقم التواصل</label>
+                            <div class="relative">
+                                <i class="fas fa-phone absolute right-3 top-3 text-gray-400"></i>
+                                <input type="tel" id="contactPhone" placeholder="01xxxxxxxxx"
+                                       class="w-full pr-10 pl-3 py-3 rounded-xl bg-gray-50 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all border border-gray-200">
+                            </div>
+                            <div class="mt-2 text-sm text-gray-600">
+                                <i class="fas fa-info-circle ml-1"></i>
+                                سنستخدم هذا الرقم للتواصل معك بخصوص الحجز
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 text-sm">
+                            <button type="button" id="addToGoogleCalendar" class="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium transition">
+                                <i class="fab fa-google"></i>
+                                <span>أضف إلى تقويم جوجل</span>
+                            </button>
+                            <button type="button" id="setNow" class="flex items-center gap-2 text-gray-600 hover:text-gray-700 font-medium transition">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>الآن</span>
+                            </button>
+                        </div>
+                        
+                        <button id="searchBtn" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-xl transition-all transform hover:scale-105 shadow-lg hover:shadow-xl btn-full">
+                            <i class="fas fa-search ml-2"></i>
+                            ابحث عن سائق
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Driver Selection -->
+    <section id="bookingSection" class="hidden py-12">
+        <div class="container mx-auto px-4">
+            <div class="bg-white rounded-2xl shadow-xl p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-users text-blue-600 text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">اختر السائق</h2>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600 mb-2">
+                        <span>المسافة: <span id="distance" class="font-semibold">-- كم</span></span>
+                        <span>المدة: <span id="duration" class="font-semibold">-- دقيقة</span></span>
+                    </div>
+                </div>
+                
+                <div class="space-y-3" id="driverOptions">
+                    <!-- Driver 1 -->
+                    <div class="driver-card border-2 border-gray-200 rounded-lg p-4 hover:border-blue-400 transition cursor-pointer" data-driver-id="1" data-price="370">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <img src="https://picsum.photos/seed/driver1/50/50" alt="السائق" class="w-12 h-12 rounded-full">
+                                <div>
+                                    <div class="font-semibold">محمد أحمد</div>
+                                    <div class="text-sm text-gray-600">تويوتا ياريس - أبيض</div>
+                                    <div class="flex items-center gap-2 text-sm">
+                                        <div class="flex text-yellow-400">
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                        </div>
+                                        <span class="text-gray-600">5.0 (156 رحلة)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-xl font-bold text-green-600">370 جنيه</div>
+                                <div class="text-xs text-gray-500">أفضل سعر</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 text-xs">
+                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded">اقتصادي</span>
+                            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">5 دقائق</span>
+                            <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">4 ركاب</span>
+                        </div>
+                    </div>
+
+                    <!-- Driver 2 -->
+                    <div class="driver-card border-2 border-gray-200 rounded-lg p-4 hover:border-blue-400 transition cursor-pointer" data-driver-id="2" data-price="420">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://picsum.photos/seed/driver2/50/50" alt="السائق" class="w-12 h-12 rounded-full">
+                                        <div>
+                                            <div class="font-semibold">أحمد خالد</div>
+                                            <div class="text-sm text-gray-600">هيونداي أكسنت - أسود</div>
+                                            <div class="flex items-center gap-2 text-sm">
+                                                <div class="flex text-yellow-400">
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star-half-alt text-xs"></i>
+                                                </div>
+                                                <span class="text-gray-600">4.8 (203 رحلة)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-left">
+                                        <div class="text-xl font-bold text-blue-600">420 جنيه</div>
+                                        <div class="text-xs text-gray-500">مريح</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 text-xs">
+                                    <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">مريح</span>
+                                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded">3 دقائق</span>
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">4 ركاب</span>
+                                </div>
+                            </div>
+
+                            <!-- Driver 3 -->
+                            <div class="driver-card border-2 border-gray-200 rounded-lg p-4 hover:border-blue-400 transition cursor-pointer" data-driver-id="3" data-price="550">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://picsum.photos/seed/driver3/50/50" alt="السائق" class="w-12 h-12 rounded-full">
+                                        <div>
+                                            <div class="font-semibold">كريم محمود</div>
+                                            <div class="text-sm text-gray-600">كيا سيراتو - فضي</div>
+                                            <div class="flex items-center gap-2 text-sm">
+                                                <div class="flex text-yellow-400">
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                </div>
+                                                <span class="text-gray-600">5.0 (89 رحلة)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-left">
+                                        <div class="text-xl font-bold text-purple-600">550 جنيه</div>
+                                        <div class="text-xs text-gray-500">فاخر</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 text-xs">
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">فاخر</span>
+                                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded">2 دقيقة</span>
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">4 ركاب</span>
+                                </div>
+                            </div>
+
+                            <!-- Driver 4 -->
+                            <div class="driver-card border-2 border-gray-200 rounded-lg p-4 hover:border-blue-400 transition cursor-pointer" data-driver-id="4" data-price="480">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://picsum.photos/seed/driver4/50/50" alt="السائق" class="w-12 h-12 rounded-full">
+                                        <div>
+                                            <div class="font-semibold">عمر حسن</div>
+                                            <div class="text-sm text-gray-600">تويوتا هايس - أبيض</div>
+                                            <div class="flex items-center gap-2 text-sm">
+                                                <div class="flex text-yellow-400">
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star-half-alt text-xs"></i>
+                                                </div>
+                                                <span class="text-gray-600">4.7 (145 رحلة)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-left">
+                                        <div class="text-xl font-bold text-orange-600">480 جنيه</div>
+                                        <div class="text-xs text-gray-500">عائلي</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 text-xs">
+                                    <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded">عائلي</span>
+                                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded">7 دقائق</span>
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">7 ركاب</span>
+                                </div>
+                            </div>
+
+                            <!-- Driver 5 -->
+                            <div class="driver-card border-2 border-gray-200 rounded-lg p-4 hover:border-blue-400 transition cursor-pointer" data-driver-id="5" data-price="390">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://picsum.photos/seed/driver5/50/50" alt="السائق" class="w-12 h-12 rounded-full">
+                                        <div>
+                                            <div class="font-semibold">محمد علي</div>
+                                            <div class="text-sm text-gray-600">نيسان صني - أحمر</div>
+                                            <div class="flex items-center gap-2 text-sm">
+                                                <div class="flex text-yellow-400">
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="far fa-star text-xs"></i>
+                                                </div>
+                                                <span class="text-gray-600">4.2 (67 رحلة)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-left">
+                                        <div class="text-xl font-bold text-green-600">390 جنيه</div>
+                                        <div class="text-xs text-gray-500">اقتصادي</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 text-xs">
+                                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded">اقتصادي</span>
+                                    <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">8 دقائق</span>
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">4 ركاب</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="confirmBooking" class="w-full mt-6 py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-bold rounded-lg transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed btn-full" disabled onclick="document.getElementById('paymentModal').style.display='flex'; document.getElementById('paymentModal').style.position='fixed'; document.getElementById('paymentModal').style.top='0'; document.getElementById('paymentModal').style.left='0'; document.getElementById('paymentModal').style.width='100%'; document.getElementById('paymentModal').style.height='100%'; document.getElementById('paymentModal').style.zIndex='9999'; document.getElementById('paymentModal').style.backgroundColor='rgba(0,0,0,0.5)'; document.getElementById('driverName').textContent=document.querySelector('.driver-card.selected .font-semibold').textContent; document.getElementById('pickupLocation').textContent=document.getElementById('pickupInput').value; document.getElementById('destinationLocation').textContent=document.getElementById('destinationInput').value; document.getElementById('contactPhoneDisplay').textContent=document.getElementById('contactPhone').value; document.getElementById('bookingDateTime').textContent=document.getElementById('dateInput').value+' '+document.getElementById('timeInput').value; document.getElementById('paymentAmount').textContent=document.querySelector('.driver-card.selected').dataset.price+' جنيه';">
+                            <i class="fas fa-check-circle ml-2"></i>
+                            تأكيد الحجز
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Driver Tracking -->
+    <section id="trackingSection" class="hidden py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="pulse-animation mb-6">
+                        <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-2">تم تأكيد حجزك!</h3>
+                    <p class="text-gray-600 mb-6">السائق في طريقه إليك</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://picsum.photos/seed/driver/60/60" alt="السائق" class="w-16 h-16 rounded-full">
+                            <div class="text-right">
+                                <div class="font-semibold">أحمد محمد</div>
+                                <div class="text-sm text-gray-600">تويوتا كامري - أبيض</div>
+                                <div class="flex items-center gap-2 text-sm">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="text-gray-600">4.8 (324 رحلة)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white rounded-lg p-3">
+                                <div class="text-gray-600">رقم اللوحة</div>
+                                <div class="font-bold text-lg">أ ب 1234</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                <div class="text-gray-600">وقت الوصول</div>
+                                <div class="font-bold text-lg">5 دقائق</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <button class="flex-1 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg transition">
+                            <i class="fas fa-phone ml-2"></i>
+                            اتصل بالسائق
+                        </button>
+                        <button class="flex-1 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition">
+                            <i class="fas fa-comment ml-2"></i>
+                            رسالة للسائق
+                        </button>
+                    </div>
+                    
+                    <button id="cancelBooking" class="w-full mt-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition">
+                        إلغاء الرحلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full mb-4">
+                    <i class="fas fa-star"></i>
+                    <span class="font-medium">المميزات</span>
+                </div>
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">لماذا تختار تاكسي سريع؟</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg">نوفر لك أفضل خدمة حجز تاكسي مع أسعار تنافسية وسائقين محترفين وتتبع مباشر للرحلة</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="feature-card bg-white rounded-2xl p-8 text-center shadow-lg">
+                    <div class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-shield-alt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-800">آمن وموثوق</h3>
+                    <p class="text-gray-600">جميع سائقينا مدربون وموثوقون مع خلفيات محددة</p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-2xl p-8 text-center shadow-lg">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-dollar-sign text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-800">أسعار تنافسية</h3>
+                    <p class="text-gray-600">أفضل الأسعار في السوق بدون رسوم خفية</p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-2xl p-8 text-center shadow-lg">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-clock text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-800">وصول سريع</h3>
+                    <p class="text-gray-600">أقرب سائق يصل خلال 5 دقائق فقط</p>
+                </div>
+                
+                <div class="feature-card bg-white rounded-2xl p-8 text-center shadow-lg">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-mobile-alt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-800">سهل الاستخدام</h3>
+                    <p class="text-gray-600">واجهة بسيطة وسهلة للحجز الفوري</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-gray-800">أرقامنا تتحدث عنا</h2>
+                <p class="text-gray-600">نثق بأننا الأفضل في مجالنا</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2">50,000+</div>
+                    <div class="text-gray-600">رحلة شهرياً</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-green-600 mb-2">1,000+</div>
+                    <div class="text-gray-600">سائق موثوق</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-purple-600 mb-2">4.8</div>
+                    <div class="text-gray-600">متوسط التقييم</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-orange-600 mb-2">24/7</div>
+                    <div class="text-gray-600">خدمة متاحة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">وصول سريع</h3>
+                    <p class="text-gray-600 text-sm">أقرب سائق يصلك خلال دقائق</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">دعم 24/7</h3>
+                    <p class="text-gray-600 text-sm">فريق دعم متواصل طوال اليوم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-taxi text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">تاكسي سريع</h3>
+                    </div>
+                    <p class="text-gray-400">أسرع وأسهل طريقة لحجز تاكسي في مدينتك</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-yellow-400 transition">عن التطبيق</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">كيف يعمل</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">الأسعار</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">المدن المتاحة</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">الدعم</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-yellow-400 transition">مركز المساعدة</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">اتصل بنا</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">الشروط والأحكام</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">تابعنا</h4>
+                    <div class="flex gap-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-yellow-400 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-yellow-400 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-yellow-400 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-yellow-400 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">حمّل التطبيق الآن</p>
+                    <div class="flex gap-2 mt-2">
+                        <button class="bg-gray-800 hover:bg-gray-700 px-3 py-2 rounded-lg transition">
+                            <i class="fab fa-apple"></i>
+                        </button>
+                        <button class="bg-gray-800 hover:bg-gray-700 px-3 py-2 rounded-lg transition">
+                            <i class="fab fa-google-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 تاكسي سريع. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" style="display: none !important;">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl payment-modal-content" style="margin: 50px auto; position: relative;">
+            <div class="p-6 md:p-8">
+                <div class="flex items-center justify-between mb-6 md:mb-8">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800">إتمام الدفع</h3>
+                    <button id="closePaymentModal" class="text-gray-400 hover:text-gray-600 transition-colors p-2" onclick="document.getElementById('paymentModal').style.display='none';">
+                        <i class="fas fa-times text-xl md:text-2xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-8 border border-blue-200">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">تفاصيل الحجز</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">السائق:</span>
+                            <span id="driverName" class="font-semibold text-gray-800">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">موقع الانطلاق:</span>
+                            <span id="pickupLocation" class="font-semibold text-gray-800">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">الوجهة:</span>
+                            <span id="destinationLocation" class="font-semibold text-gray-800">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">رقم التواصل:</span>
+                            <span id="contactPhoneDisplay" class="font-semibold text-gray-800">--</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">التاريخ والوقت:</span>
+                            <span id="bookingDateTime" class="font-semibold text-gray-800">--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Methods -->
+                <div class="mb-8">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">اختر طريقة الدفع</h4>
+                    
+                    <div class="payment-methods-grid grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Cash Payment -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 hover:border-blue-400 transition-all cursor-pointer hover:shadow-lg" data-payment="cash">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-money-bill-wave text-green-600 text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-gray-800">دفع كاش</div>
+                                    <div class="text-sm text-gray-600">الدفع نقداً للسائق</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="mt-1">
+                                        <i class="fas fa-check-circle text-blue-500 hidden text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credit Card -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 hover:border-blue-400 transition-all cursor-pointer hover:shadow-lg" data-payment="card">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-credit-card text-blue-600 text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-gray-800">فيزا/ماستر كارد</div>
+                                    <div class="text-sm text-gray-600">بطاقة ائتمان أو خصم مباشر</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="mt-1">
+                                        <i class="fas fa-check-circle text-blue-500 hidden text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vodafone Cash -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 hover:border-blue-400 transition-all cursor-pointer hover:shadow-lg" data-payment="vodafone">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-mobile-alt text-red-600 text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-gray-800">فودافون كاش</div>
+                                    <div class="text-sm text-gray-600">محفظة فودافون</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="mt-1">
+                                        <i class="fas fa-check-circle text-blue-500 hidden text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Etisalat Cash -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 hover:border-blue-400 transition-all cursor-pointer hover:shadow-lg" data-payment="etisalat">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-wallet text-green-600 text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-gray-800">اتصالات كاش</div>
+                                    <div class="text-sm text-gray-600">محفظة اتصالات</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="mt-1">
+                                        <i class="fas fa-check-circle text-blue-500 hidden text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Orange Money -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 hover:border-blue-400 transition-all cursor-pointer hover:shadow-lg" data-payment="orange">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-mobile-alt text-orange-600 text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-gray-800">أورنج موني</div>
+                                    <div class="text-sm text-gray-600">محفظة أورنج</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="mt-1">
+                                        <i class="fas fa-check-circle text-blue-500 hidden text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- We Cell -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 hover:border-blue-400 transition-all cursor-pointer hover:shadow-lg" data-payment="wecell">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-mobile-alt text-purple-600 text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-gray-800">وي سيل</div>
+                                    <div class="text-sm text-gray-600">محفظة وي</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="mt-1">
+                                        <i class="fas fa-check-circle text-blue-500 hidden text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="bg-gray-50 rounded-xl p-6 mb-6 border-2 border-gray-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-semibold text-gray-800">إجمالي المدفوع:</span>
+                        <span id="totalPaid" class="text-2xl font-bold text-blue-600">0 جنيه</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-semibold text-gray-800">المتبقي:</span>
+                        <span id="remainingAmount" class="text-2xl font-bold text-red-600">-- جنيه</span>
+                    </div>
+                </div>
+
+                <!-- Wallet Phone Number Input -->
+                <div id="walletPhoneSection" class="hidden mb-6">
+                    <label class="block text-gray-800 font-semibold mb-3">رقم المحفظة</label>
+                    <div class="relative">
+                        <input type="tel" id="walletPhone" placeholder="01xxxxxxxxx" value="01119243605"
+                               class="w-full pr-12 px-4 py-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg">
+                        <i class="fas fa-phone absolute left-4 top-5 text-gray-400 text-xl"></i>
+                    </div>
+                    <div class="mt-3 p-3 bg-green-50 rounded-xl border border-green-200">
+                        <div class="text-sm text-green-700">
+                            <i class="fas fa-info-circle ml-2"></i>
+                            رقم المحفظة الافتراضي: 01119243605
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Details Input -->
+                <div id="cardDetailsSection" class="hidden mb-6">
+                    <label class="block text-gray-800 font-semibold mb-3">تفاصيل البطاقة</label>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-600 mb-2">رقم البطاقة</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" 
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-600 mb-2">تاريخ الانتهاء</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" 
+                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 mb-2">CVV</label>
+                                <input type="text" id="cardCVV" placeholder="123" 
+                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-4">
+                    <button id="cancelPayment" class="flex-1 py-4 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded-xl transition text-lg">
+                        إلغاء
+                    </button>
+                    <button id="confirmPayment" class="flex-1 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold rounded-xl transition text-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        <i class="fas fa-lock ml-2"></i>
+                        تأكيد الدفع الآمن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 left-4 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-lg hidden transition-all duration-300 transform translate-y-full">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
